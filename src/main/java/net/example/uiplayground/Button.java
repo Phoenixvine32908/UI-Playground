@@ -33,7 +33,7 @@ public class Button {
         String text = label.get();
 
         g.fill(x, y, x +w, y + h, hovered ? 0xFFC6C6C6 : 0xFF555555);
-        PlaygroundScreen.bevel(g, x, y, w, h);
+        Draw.bevel(g, x, y, w, h);
         var font = Minecraft.getInstance().font;
         g.drawString(font, text, x + (w - font.width(text)) / 2, y + (h - 8) / 2, 0xFF202020, false);
     }

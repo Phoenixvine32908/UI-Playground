@@ -14,9 +14,12 @@ import org.lwjgl.glfw.GLFW;
 @EventBusSubscriber(modid = UiPlayground.MOD_ID, value = Dist.CLIENT)
 public class ClientSetup {
 
-    private static final KeyMapping OPEN = new KeyMapping("key.ui_playground.open", InputConstants.Type.KEYSYM,
+    private static final KeyMapping OPEN = new KeyMapping("key.ui_playground.open",
+            InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_P, "key.categories.misc");
-    private static final KeyMapping OPEN2 = new KeyMapping("key,ui.playground")
+    private static final KeyMapping OPEN2 = new KeyMapping("key,ui.playground.open2",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_P, "key.categories.misc");
 
     @SubscribeEvent
     public static void registerKeys(RegisterKeyMappingsEvent event) {
@@ -29,6 +32,9 @@ public class ClientSetup {
         // only while in a world with no other screen open
         while (OPEN.consumeClick()) {
             if (mc.player != null && mc.screen == null) mc.setScreen(new PlaygroundScreen());
+        }
+        while (OPEN2.consumeClick()) {
+            if (mc.player != null && mc.screen == null) mc.setScreen(newPlayground2Screen());
         }
     }
 }
