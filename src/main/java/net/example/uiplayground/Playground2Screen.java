@@ -21,7 +21,7 @@ public class Playground2Screen  extends Screen {
     public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
         super.render(g, mouseX, mouseY, delta);
 
-        g.fill(g, )
+        g.fill(left() + 8, top() + 45, panelHeight, panelWidth, 0xFF0000 );
     }
 
 

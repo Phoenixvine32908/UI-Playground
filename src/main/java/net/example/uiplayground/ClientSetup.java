@@ -19,7 +19,7 @@ public class ClientSetup {
             GLFW.GLFW_KEY_P, "key.categories.misc");
     private static final KeyMapping OPEN2 = new KeyMapping("key,ui.playground.open2",
             InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_P, "key.categories.misc");
+            GLFW.GLFW_KEY_K, "key.categories.misc");
 
     @SubscribeEvent
     public static void registerKeys(RegisterKeyMappingsEvent event) {
@@ -34,7 +34,7 @@ public class ClientSetup {
             if (mc.player != null && mc.screen == null) mc.setScreen(new PlaygroundScreen());
         }
         while (OPEN2.consumeClick()) {
-            if (mc.player != null && mc.screen == null) mc.setScreen(newPlayground2Screen());
+            if (mc.player != null && mc.screen == null) mc.setScreen(new Playground2Screen());
         }
     }
 }
